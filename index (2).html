@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarthak AI | iPhone 12 AI Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0071e3;
+            --dark: #000000;
+            --grey: #1d1d1f;
+            --light-grey: #f5f5f7;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 1rem 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+
+        .nav-links { list-style: none; display: flex; align-items: center; gap: 2rem; }
+
+        .nav-links a { text-decoration: none; color: #ccc; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: white; }
+
+        .buy-btn {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.6rem 1.4rem;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 800;
+            background: linear-gradient(180deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .phone-mockup img {
+            max-width: 350px;
+            margin-top: 20px;
+            filter: drop-shadow(0 0 30px rgba(0, 113, 227, 0.4));
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .features { padding: 100px 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; background: white; color: black; align-items: center; }
+        .feature-card { padding: 3rem; border-radius: 30px; background: var(--light-grey); }
+        .feature-img { width: 100%; max-width: 300px; border-radius: 20px; margin: 0 auto; display: block;}
+        .highlight { background: #000; color: white; }
+
+        .specs { padding: 100px 5%; text-align: center; }
+        table { width: 100%; max-width: 800px; margin: 40px auto; border-collapse: collapse; }
+        td { padding: 1.5rem; border-bottom: 1px solid #333; text-align: left; }
+        td:first-child { color: #86868b; }
+
+        #chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 2000; }
+        #chat-button { width: 60px; height: 60px; background: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; border: none; }
+        #chat-window { position: absolute; bottom: 80px; right: 0; width: 320px; height: 450px; background: #1d1d1f; border-radius: 20px; display: none; flex-direction: column; border: 1px solid #333; }
+        #chat-header { background: #2c2c2e; padding: 15px; font-weight: 600; display: flex; justify-content: space-between; }
+        #chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .msg { max-width: 85%; padding: 10px; border-radius: 12px; font-size: 0.9rem; }
+        .bot-msg { background: #3a3a3c; align-self: flex-start; }
+        .user-msg { background: var(--primary); align-self: flex-end; }
+        #chat-input-area { display: flex; padding: 10px; background: #2c2c2e; }
+        #chat-input { flex: 1; background: transparent; border: none; color: white; outline: none; }
+        #chat-send { background: var(--primary); border: none; color: white; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+
+        footer { padding: 50px; text-align: center; color: #86868b; border-top: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Sarthak AI</div>
+        <ul class="nav-links">
+            <li><a href="#design">Design</a></li>
+            <li><a href="#specs">Specs</a></li>
+            <li><a href="https://www.amazon.com/s?k=iphone+12" target="_blank" class="buy-btn">Order Now</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>iPhone 12</h1>
+            <p>Blast past fast with A14 Bionic.</p>
+        </div>
+        <div class="phone-mockup">
+            <img src="https://help.apple.com/assets/61609A0022378317300A51E6/61609A0422378317300A51F2/en_US/7747e92823617304f5e3e206067b572c.png" alt="iPhone 12">
+        </div>
+    </section>
+
+    <section id="design" class="features">
+        <div class="feature-card">
+            <h2>Modern Design</h2>
+            <p>A smooth flat-edge design that feels incredible in the hand, built with Aerospace-grade aluminum.</p>
+        </div>
+        <img class="feature-img" src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRH7mcZkNe9zi2dccuJZUhdQfHl1Nny_dmHk71owcaaHmSaU7xE98_iwngaXLt0pfYug2M18zYkEMsoRl4h_2FA7rJZmvMLMktYibeNN68sbZd_90bJQBEUW7Jivoj3IPYZ2A&usqp=CAc" alt="iPhone Colors">
+        <div class="feature-card highlight">
+            <h2>A14 Bionic</h2>
+            <p>The first 5-nanometer chip in the industry. Faster, more efficient, and incredibly powerful.</p>
+        </div>
+        <div class="feature-card">
+            <h2>OLED Display</h2>
+            <p>Super Retina XDR. Way more contrast. Incredible color accuracy. A huge jump in pixel density.</p>
+        </div>
+    </section>
+
+    <section id="specs" class="specs">
+        <h2>Technical Specifications</h2>
+        <table>
+            <tr><td>Display</td><td>6.1" Super Retina XDR</td></tr>
+            <tr><td>CPU</td><td>A14 Bionic Chip</td></tr>
+            <tr><td>Network</td><td>5G Superfast Cellular</td></tr>
+            <tr><td>Camera</td><td>Dual 12MP System</td></tr>
+        </table>
+    </section>
+
+    <div id="chat-widget">
+        <div id="chat-window">
+            <div id="chat-header">
+                <span>Sarthak AI Assistant</span>
+                <button onclick="toggleChat()" style="color:white; background:none; border:none; cursor:pointer;">✕</button>
+            </div>
+            <div id="chat-messages">
+                <div class="msg bot-msg">Hello! I'm the founder of sarthakAI. Ask me about iPhone 12!</div>
+            </div>
+            <div id="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type here...">
+                <button id="chat-send">Send</button>
+            </div>
+        </div>
+        <button id="chat-button" onclick="toggleChat()">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        </button>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Sarthak AI Technology. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const chatWindow = document.getElementById('chat-window');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const chatSend = document.getElementById('chat-send');
+
+        function toggleChat() {
+            chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        const knowledgeBase = {
+            "camera": "Dual 12MP system with Night mode and 4K Dolby Vision HDR recording.",
+            "price": "It's available starting at $599. Click 'Order Now' for Amazon pricing!",
+            "battery": "Up to 17 hours video playback.",
+            "display": "6.1-inch Super Retina XDR OLED.",
+            "colors": "Comes in Black, White, Red, Green, Blue, and Purple.",
+            "5g": "Yes, it supports ultra-fast 5G.",
+            "hello": "Hi! How can Sarthak AI help you today?"
+        };
+
+        function handleSend() {
+            const userText = chatInput.value.trim().toLowerCase();
+            if (!userText) return;
+
+            const uMsg = document.createElement('div');
+            uMsg.className = 'msg user-msg';
+            uMsg.textContent = userText;
+            chatMessages.appendChild(uMsg);
+            chatInput.value = '';
+
+            setTimeout(() => {
+                const bMsg = document.createElement('div');
+                bMsg.className = 'msg bot-msg';
+                let response = "I'm still learning! Ask about price, camera, or 5G.";
+                for(let key in knowledgeBase) { if(userText.includes(key)) response = knowledgeBase[key]; }
+                bMsg.textContent = response;
+                chatMessages.appendChild(bMsg);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 500);
+        }
+
+        chatSend.onclick = handleSend;
+        chatInput.onkeypress = (e) => { if(e.key === 'Enter') handleSend(); };
+    </script>
+</body>
+</html>
